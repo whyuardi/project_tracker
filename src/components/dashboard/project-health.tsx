@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { projectHealth } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 const riskColors = {
   low: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
@@ -16,9 +17,25 @@ const riskColors = {
 };
 
 export function ProjectHealth() {
+  const { t } = useLanguage();
   const budgetPercentage = Math.round(
     (projectHealth.budgetUsed / projectHealth.budgetTotal) * 100
   );
+
+  const getRiskLabel = (level: string) => {
+    switch (level) {
+      case "low": return t("Risiko Rendah", "Low Risk");
+      case "medium": return t("Risiko Sedang", "Medium Risk");
+      case "high": return t("Risiko Tinggi", "High Risk");
+      case "critical": return t("Risiko Kritis", "Critical Risk");
+      default: return level;
+    }
+  };
+
+  const getStageLabel = (stage: string) => {
+    if (stage === "Phase 2: Structure") return t("Fase 2: Struktur", "Phase 2: Structure");
+    return stage;
+  };
 
   return (
     <motion.div
@@ -31,7 +48,7 @@ export function ProjectHealth() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Activity className="w-4 h-4 text-primary" />
-              Project Health
+              {t("Kesehatan Proyek", "Project Health")}
             </CardTitle>
             <Badge
               className={cn(
@@ -39,9 +56,7 @@ export function ProjectHealth() {
                 riskColors[projectHealth.riskLevel]
               )}
             >
-              {projectHealth.riskLevel.charAt(0).toUpperCase() +
-                projectHealth.riskLevel.slice(1)}{" "}
-              Risk
+              {getRiskLabel(projectHealth.riskLevel)}
             </Badge>
           </div>
         </CardHeader>
@@ -80,9 +95,9 @@ export function ProjectHealth() {
               </div>
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium">Overall Score</p>
+              <p className="text-sm font-medium">{t("Skor Keseluruhan", "Overall Score")}</p>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Based on timeline, budget, and quality metrics
+                {t("Berdasarkan metrik linimasa, anggaran, dan kualitas", "Based on timeline, budget, and quality metrics")}
               </p>
             </div>
           </div>
@@ -91,7 +106,7 @@ export function ProjectHealth() {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted-foreground flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5" /> Budget Status
+                <Shield className="w-3.5 h-3.5" /> {t("Status Anggaran", "Budget Status")}
               </span>
               <span className="font-medium">
                 ${(projectHealth.budgetUsed / 1_000_000).toFixed(2)}M / $
@@ -100,7 +115,7 @@ export function ProjectHealth() {
             </div>
             <Progress value={budgetPercentage} className="h-2" />
             <p className="text-[10px] text-muted-foreground">
-              {budgetPercentage}% of budget utilized
+              {budgetPercentage}% {t("anggaran terpakai", "of budget utilized")}
             </p>
           </div>
 
@@ -108,7 +123,7 @@ export function ProjectHealth() {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="text-muted-foreground flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" /> Timeline Adherence
+                <Clock className="w-3.5 h-3.5" /> {t("Kepatuhan Linimasa", "Timeline Adherence")}
               </span>
               <span className="font-medium">
                 {projectHealth.timelineAdherence}%
@@ -123,10 +138,10 @@ export function ProjectHealth() {
           {/* Current Stage */}
           <div className="flex items-center justify-between pt-2 border-t border-border">
             <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5" /> Current Stage
+              <Layers className="w-3.5 h-3.5" /> {t("Tahap Saat Ini", "Current Stage")}
             </span>
             <span className="text-xs font-medium text-primary">
-              {projectHealth.currentStage}
+              {getStageLabel(projectHealth.currentStage)}
             </span>
           </div>
         </CardContent>

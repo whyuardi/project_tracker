@@ -5,6 +5,7 @@ import { Building2, CheckCircle2, Loader2, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 interface StatCard {
   label: string;
@@ -74,6 +75,23 @@ const item = {
 };
 
 export function OverviewCards() {
+  const { t } = useLanguage();
+
+  const getTranslatedLabel = (label: string) => {
+    switch (label) {
+      case "Total Rooms": return t("Total Ruangan", "Total Rooms");
+      case "Completed": return t("Selesai", "Completed");
+      case "In Progress": return t("Dalam Proses", "In Progress");
+      case "Pending": return t("Menunggu", "Pending");
+      default: return label;
+    }
+  };
+
+  const getTranslatedTrend = (trend: string) => {
+    if (trend === "+3 this week") return t("+3 minggu ini", "+3 this week");
+    return trend;
+  };
+
   return (
     <motion.div
       variants={container}
@@ -106,7 +124,7 @@ export function OverviewCards() {
                         : "text-slate-500 bg-slate-50 dark:text-slate-400 dark:bg-slate-500/10"
                     )}
                   >
-                    {stat.trend}
+                    {getTranslatedTrend(stat.trend)}
                   </span>
                 </div>
                 <div className="space-y-2">
@@ -115,12 +133,12 @@ export function OverviewCards() {
                       {stat.value}
                     </h3>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      {stat.label}
+                      {getTranslatedLabel(stat.label)}
                     </p>
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                      <span>{percentage}% of total</span>
+                      <span>{percentage}% {t("dari total", "of total")}</span>
                       <span>{stat.value}/{stat.total}</span>
                     </div>
                     <Progress

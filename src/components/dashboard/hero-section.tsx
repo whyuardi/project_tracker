@@ -3,8 +3,11 @@
 import { motion } from "framer-motion";
 import { TrendingUp, Calendar, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/hooks/use-language";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -32,24 +35,24 @@ export function HeroSection() {
           <div className="flex items-center gap-2">
             <Badge className="bg-white/20 text-white border-white/20 hover:bg-white/30 text-xs backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-green-300 mr-1.5 animate-pulse" />
-              Active Project
+              {t("Proyek Aktif", "Active Project")}
             </Badge>
           </div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
             Greenfield Residences
           </h1>
           <p className="text-white/80 text-sm max-w-md">
-            Phase 2, Building A — 50 residential rooms under active monitoring.
-            Track progress, manage workers, and deliver on time.
+            {t("Fase 2, Gedung A — 50 kamar hunian dalam pengawasan aktif. Pantau progres, kelola pekerja, dan selesaikan tepat waktu.", 
+               "Phase 2, Building A — 50 residential rooms under active monitoring. Track progress, manage workers, and deliver on time.")}
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <div className="flex items-center gap-1.5 text-sm text-white/90">
               <Calendar className="w-4 h-4" />
-              <span>Est. completion: Sep 30, 2026</span>
+              <span>{t("Estimasi selesai: 30 Sep 2026", "Est. completion: Sep 30, 2026")}</span>
             </div>
             <div className="flex items-center gap-1.5 text-sm text-white/90">
               <CheckCircle2 className="w-4 h-4" />
-              <span>18 of 50 rooms completed</span>
+              <span>{t("18 dari 50 kamar selesai", "18 of 50 rooms completed")}</span>
             </div>
           </div>
         </div>
@@ -82,7 +85,7 @@ export function HeroSection() {
                 60%
               </motion.span>
               <span className="text-[10px] text-white/70 uppercase tracking-wider font-medium">
-                Complete
+                {t("Selesai", "Complete")}
               </span>
             </div>
           </div>
@@ -90,11 +93,11 @@ export function HeroSection() {
           <div className="hidden md:flex flex-col gap-2">
             <div className="flex items-center gap-2 text-sm">
               <TrendingUp className="w-4 h-4 text-green-300" />
-              <span className="text-white/90">+8% this week</span>
+              <span className="text-white/90">{t("+8% minggu ini", "+8% this week")}</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
               <ArrowUpRight className="w-4 h-4 text-green-300" />
-              <span className="text-white/90">On schedule</span>
+              <span className="text-white/90">{t("Sesuai jadwal", "On schedule")}</span>
             </div>
           </div>
         </div>

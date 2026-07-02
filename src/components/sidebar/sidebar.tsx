@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/hooks/use-language";
 import {
   LayoutDashboard,
   FolderKanban,
@@ -59,6 +60,24 @@ interface SidebarProps {
 
 export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const translateMenu = (label: string) => {
+    switch (label) {
+      case "Dashboard": return t("Dashboard", "Dashboard");
+      case "Projects": return t("Proyek", "Projects");
+      case "Room Progress": return t("Progres Ruangan", "Room Progress");
+      case "Construction": return t("Konstruksi", "Construction");
+      case "Workers": return t("Pekerja", "Workers");
+      case "Photo Documentation": return t("Dokumentasi Foto", "Photos");
+      case "Reports": return t("Laporan", "Reports");
+      case "Clients": return t("Klien", "Clients");
+      case "Analytics": return t("Analisis", "Analytics");
+      case "Notifications": return t("Notifikasi", "Notifications");
+      case "Settings": return t("Pengaturan", "Settings");
+      default: return label;
+    }
+  };
 
   return (
     <motion.aside
@@ -158,7 +177,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                       transition={{ duration: 0.2 }}
                       className="truncate"
                     >
-                      {item.label}
+                      {translateMenu(item.label)}
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -181,7 +200,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                 <Tooltip key={item.href} delayDuration={0}>
                   <TooltipTrigger asChild>{navButton}</TooltipTrigger>
                   <TooltipContent side="right" sideOffset={12}>
-                    {item.label}
+                    {translateMenu(item.label)}
                   </TooltipContent>
                 </Tooltip>
               );
@@ -218,7 +237,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               <Separator />
               <button className="flex items-center gap-3 w-full rounded-xl px-3 py-2 text-sm text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-colors">
                 <LogOut className="w-4 h-4" />
-                <span>Log out</span>
+                <span>{t("Keluar", "Log out")}</span>
               </button>
             </motion.div>
           ) : (
@@ -244,7 +263,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                     <LogOut className="w-4 h-4" />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="right">Log out</TooltipContent>
+                <TooltipContent side="right">{t("Keluar", "Log out")}</TooltipContent>
               </Tooltip>
             </motion.div>
           )}

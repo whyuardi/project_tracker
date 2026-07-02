@@ -7,13 +7,15 @@ import { Header } from "@/components/header/header";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
+import { LanguageProvider } from "@/hooks/use-language";
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <TooltipProvider delayDuration={0}>
+    <LanguageProvider>
+      <TooltipProvider delayDuration={0}>
       <div className="min-h-screen bg-background">
         {/* Desktop sidebar */}
         <div className="hidden lg:block">
@@ -83,5 +85,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
     </TooltipProvider>
+    </LanguageProvider>
   );
 }

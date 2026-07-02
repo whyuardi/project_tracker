@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/use-language";
 
 const actions = [
   { label: "Add Room", icon: Plus, color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-500/10", hoverBg: "hover:bg-blue-50 dark:hover:bg-blue-500/10" },
@@ -22,6 +23,20 @@ const actions = [
 ];
 
 export function QuickActions() {
+  const { t } = useLanguage();
+
+  const getTranslatedLabel = (label: string) => {
+    switch (label) {
+      case "Add Room": return t("Tambah Ruangan", "Add Room");
+      case "Upload Photo": return t("Unggah Foto", "Upload Photo");
+      case "Generate Report": return t("Buat Laporan", "Generate Report");
+      case "Assign Worker": return t("Tugaskan Pekerja", "Assign Worker");
+      case "Update Progress": return t("Perbarui Progres", "Update Progress");
+      case "Schedule Inspection": return t("Jadwalkan Inspeksi", "Schedule Inspection");
+      default: return label;
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -30,7 +45,7 @@ export function QuickActions() {
     >
       <Card className="border-border/50 py-0 gap-0">
         <CardHeader className="pt-5 px-5 pb-3">
-          <CardTitle className="text-sm font-semibold">Quick Actions</CardTitle>
+          <CardTitle className="text-sm font-semibold">{t("Aksi Cepat", "Quick Actions")}</CardTitle>
         </CardHeader>
         <CardContent className="px-5 pb-5">
           <div className="grid grid-cols-2 gap-2">
@@ -55,7 +70,7 @@ export function QuickActions() {
                     <Icon className={cn("w-4 h-4", action.color)} />
                   </div>
                   <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                    {action.label}
+                    {getTranslatedLabel(action.label)}
                   </span>
                 </button>
               );

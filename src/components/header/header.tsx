@@ -19,6 +19,7 @@ import {
   Package,
   ClipboardCheck,
 } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,13 +57,14 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
   const [isDark, setIsDark] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const unreadCount = notifications.filter((n) => !n.read).length;
+  const { language, setLanguage, t } = useLanguage();
 
   const toggleTheme = () => {
     setIsDark(!isDark);
     document.documentElement.classList.toggle("dark");
   };
 
-  const today = new Date().toLocaleDateString("en-US", {
+  const today = new Date().toLocaleDateString(language === "en" ? "en-US" : "id-ID", {
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -110,7 +112,7 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
         >
           <Search className="w-4 h-4 flex-shrink-0" />
           <span className="flex-1 text-left truncate">
-            Search rooms, workers, clients...
+            {t("Cari ruangan, pekerja, klien...", "Search rooms, workers, clients...")}
           </span>
           <kbd className="hidden sm:inline-flex items-center gap-1 rounded-md bg-background/80 border border-border px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">
             <Command className="w-2.5 h-2.5" />K
@@ -125,6 +127,37 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
           <Calendar className="w-3.5 h-3.5" />
           <span>{today}</span>
         </div>
+
+        {/* Language Switcher */}
+        <DropdownMenu>
+          <DropdownMenuTrigger className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-muted text-xs font-bold text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+            <span className="text-sm">{language === 'en' ? '🇬🇧' : '🇮🇩'}</span>
+            <span className="hidden sm:inline">{language === 'en' ? 'EN' : 'ID'}</span>
+            <ChevronDown className="w-3 h-3 text-slate-400" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-36 rounded-xl shadow-lg border-border">
+            <DropdownMenuItem 
+              onClick={() => setLanguage('id')} 
+              className={`cursor-pointer text-xs font-bold py-2 flex items-center justify-between ${language === 'id' ? 'text-primary' : ''}`}
+            >
+              <div className="flex items-center gap-2">
+                <span>🇮🇩</span>
+                <span>Bahasa (ID)</span>
+              </div>
+              {language === 'id' && <Check className="w-3.5 h-3.5 text-primary" />}
+            </DropdownMenuItem>
+            <DropdownMenuItem 
+              onClick={() => setLanguage('en')} 
+              className={`cursor-pointer text-xs font-bold py-2 flex items-center justify-between ${language === 'en' ? 'text-primary' : ''}`}
+            >
+              <div className="flex items-center gap-2">
+                <span>🇬🇧</span>
+                <span>English (EN)</span>
+              </div>
+              {language === 'en' && <Check className="w-3.5 h-3.5 text-primary" />}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         {/* Theme toggle */}
         <button
@@ -174,9 +207,9 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
             sideOffset={8}
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-              <h3 className="text-sm font-semibold">Notifications</h3>
+              <h3 className="text-sm font-semibold">{t("Notifikasi", "Notifications")}</h3>
               <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
-                {unreadCount} new
+                {unreadCount} {t("baru", "new")}
               </Badge>
             </div>
             <ScrollArea className="max-h-[400px]">
@@ -217,7 +250,7 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
                           {notif.description}
                         </p>
                         <p className="text-[10px] text-muted-foreground/70 mt-1">
-                          {new Date(notif.timestamp).toLocaleString("en-US", {
+                          {new Date(notif.timestamp).toLocaleString(language === "en" ? "en-US" : "id-ID", {
                             month: "short",
                             day: "numeric",
                             hour: "numeric",
@@ -235,7 +268,7 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
                 variant="ghost"
                 className="w-full text-xs text-muted-foreground hover:text-primary"
               >
-                View all notifications
+                {t("Lihat semua notifikasi", "View all notifications")}
               </Button>
             </div>
           </PopoverContent>
@@ -261,12 +294,12 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
               </p>
             </div>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Account Settings</DropdownMenuItem>
-            <DropdownMenuItem>Help & Support</DropdownMenuItem>
+            <DropdownMenuItem>{t("Profil", "Profile")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("Pengaturan Akun", "Account Settings")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("Bantuan & Dukungan", "Help & Support")}</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">
-              Log out
+              {t("Keluar", "Log out")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -294,7 +327,7 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
                 <Search className="w-5 h-5 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Search rooms, workers, clients..."
+                  placeholder={t("Cari ruangan, pekerja, klien...", "Search rooms, workers, clients...")}
                   className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                   autoFocus
                 />
@@ -307,10 +340,15 @@ export function Header({ sidebarCollapsed, onMenuClick }: HeaderProps) {
               </div>
               <div className="p-4">
                 <p className="text-xs text-muted-foreground mb-3 font-medium uppercase tracking-wider">
-                  Quick Actions
+                  {t("Aksi Cepat", "Quick Actions")}
                 </p>
                 <div className="space-y-1">
-                  {["Go to Room Progress", "View Worker Status", "Open Reports", "Photo Documentation"].map(
+                  {[
+                    t("Buka Progres Ruangan", "Go to Room Progress"),
+                    t("Lihat Status Pekerja", "View Worker Status"),
+                    t("Buka Laporan", "Open Reports"),
+                    t("Dokumentasi Foto", "Photo Documentation")
+                  ].map(
                     (action) => (
                       <button
                         key={action}
